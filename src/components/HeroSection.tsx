@@ -1,8 +1,6 @@
 import React from 'react';
 import { FadeIn } from './FadeIn';
-import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
-import developerPortrait from '../assets/developer_portrait.png';
 
 export const HeroSection: React.FC = () => {
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -15,7 +13,24 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section className="relative h-screen w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C]">
-      {/* 1. Navbar */}
+      {/* 1. Subtle Animated Background Elements */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        {/* Pulsing subtle gradient blob */}
+        <div className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[450px] md:w-[600px] lg:w-[750px] h-[300px] sm:h-[450px] md:h-[600px] lg:h-[750px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.06)_0%,rgba(168,85,247,0.02)_60%,rgba(0,0,0,0)_100%)] blur-[40px] md:blur-[60px] animate-[pulse_10s_ease-in-out_infinite]" />
+        
+        {/* Modern faint grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f1f1f12_1px,transparent_1px),linear-gradient(to_bottom,#1f1f1f12_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-40" />
+        
+        {/* Floating abstract code symbols */}
+        <div className="absolute top-[30%] left-[8%] opacity-[0.03] select-none text-[7vw] font-mono tracking-tighter text-[#D7E2EA] animate-[bounce_15s_ease-in-out_infinite]">
+          &lt;/&gt;
+        </div>
+        <div className="absolute bottom-[30%] right-[10%] opacity-[0.03] select-none text-[6vw] font-mono tracking-tighter text-[#D7E2EA] animate-[bounce_18s_ease-in-out_infinite] [animation-delay:3s]">
+          {`{ ... }`}
+        </div>
+      </div>
+
+      {/* 2. Navbar */}
       <FadeIn delay={0} y={-20} as="nav" className="w-full z-20">
         <div className="flex justify-between items-center px-6 md:px-10 pt-6 md:pt-8">
           <div className="text-sm md:text-lg lg:text-[1.4rem] font-medium uppercase tracking-wider text-[#D7E2EA]">
@@ -38,32 +53,8 @@ export const HeroSection: React.FC = () => {
         </div>
       </FadeIn>
 
-      {/* 2. Hero Portrait - Centered Absolutely */}
-      <div className="absolute inset-0 flex justify-center items-center pointer-events-none z-10 overflow-hidden">
-        <FadeIn
-          delay={0.6}
-          y={30}
-          className="pointer-events-auto absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0"
-        >
-          <Magnet
-            padding={150}
-            strength={3}
-            activeTransition="transform 0.3s ease-out"
-            inactiveTransition="transform 0.6s ease-in-out"
-            className="w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px]"
-          >
-            <img
-              src={developerPortrait}
-              alt="Rajiv N Thakker Portrait"
-              className="w-full h-auto object-contain select-none pointer-events-none"
-              loading="eager"
-            />
-          </Magnet>
-        </FadeIn>
-      </div>
-
       {/* 3. Hero Heading */}
-      <div className="w-full overflow-hidden mt-6 sm:mt-4 md:-mt-5 relative z-0 flex flex-col justify-center flex-grow">
+      <div className="w-full overflow-hidden relative z-10 flex flex-col justify-center flex-grow py-12 md:py-16">
         <FadeIn delay={0.15} y={40} className="w-full">
           <h1 className="hero-heading text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw] font-black uppercase tracking-tight leading-none text-center whitespace-nowrap w-full">
             Hi, i&apos;m rajiv
