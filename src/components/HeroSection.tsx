@@ -1,14 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FadeIn } from './FadeIn';
 import { ContactButton } from './ContactButton';
+import { Menu, X, Download } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export const HeroSection: React.FC = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleMobileLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 300); // Wait for mobile menu fade-out transition to complete
   };
 
   return (
@@ -33,9 +48,18 @@ export const HeroSection: React.FC = () => {
       {/* 2. Navbar */}
       <FadeIn delay={0} y={-20} as="nav" className="w-full z-20">
         <div className="flex justify-between items-center px-6 md:px-10 pt-6 md:pt-8">
-          <div className="text-sm md:text-lg lg:text-[1.4rem] font-medium uppercase tracking-wider text-[#D7E2EA]">
+          {/* Mobile Logo */}
+          <div className="md:hidden text-sm font-bold uppercase tracking-widest text-[#D7E2EA]">
+            RNT
+          </div>
+
+          {/* Desktop Nav Links */}
+          <div className="hidden md:flex items-center text-xs md:text-sm lg:text-base font-medium uppercase tracking-wider text-[#D7E2EA]">
             <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               About
+            </a>
+            <a href="#experience" onClick={(e) => scrollToSection(e, 'experience')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
+              Experience
             </a>
             <a href="#skills" onClick={(e) => scrollToSection(e, 'skills')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               Skills
@@ -43,15 +67,114 @@ export const HeroSection: React.FC = () => {
             <a href="#projects" onClick={(e) => scrollToSection(e, 'projects')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               Projects
             </a>
-            <a href="#contact" onClick={(e) => scrollToSection(e, 'about')} className="transition-opacity duration-200 hover:opacity-70">
+            <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               Contact
             </a>
+            <a 
+              href="/resume.pdf" 
+              download
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#D7E2EA]/10 active:scale-95 px-4 py-1.5 text-[0.7rem] md:text-xs"
+            >
+              <span>Resume</span>
+              <Download className="w-3 h-3" />
+            </a>
           </div>
-          <div className="text-sm md:text-lg lg:text-[1.4rem] font-bold uppercase tracking-widest text-[#D7E2EA]">
+
+          {/* Desktop Logo */}
+          <div className="hidden md:block text-sm md:text-lg lg:text-[1.4rem] font-bold uppercase tracking-widest text-[#D7E2EA]">
             RNT
           </div>
+
+          {/* Mobile Hamburger Icon */}
+          <button 
+            className="md:hidden text-[#D7E2EA] focus:outline-none p-2 -mr-2"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="Open Menu"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
         </div>
       </FadeIn>
+
+      {/* Mobile Slide-In/Fade Overlay Menu */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="fixed inset-0 z-50 bg-[#0C0C0C] flex flex-col justify-between p-6 sm:p-8"
+          >
+            {/* Header in menu */}
+            <div className="flex justify-between items-center w-full">
+              <div className="text-sm font-bold uppercase tracking-widest text-[#D7E2EA]">
+                RNT
+              </div>
+              <button
+                className="text-[#D7E2EA] focus:outline-none p-2 -mr-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close Menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Menu Links */}
+            <div className="flex flex-col items-center justify-center flex-grow gap-8 my-8">
+              <a
+                href="#about"
+                onClick={(e) => handleMobileLinkClick(e, 'about')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                About
+              </a>
+              <a
+                href="#experience"
+                onClick={(e) => handleMobileLinkClick(e, 'experience')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                Experience
+              </a>
+              <a
+                href="#skills"
+                onClick={(e) => handleMobileLinkClick(e, 'skills')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                Skills
+              </a>
+              <a
+                href="#projects"
+                onClick={(e) => handleMobileLinkClick(e, 'projects')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                Projects
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => handleMobileLinkClick(e, 'contact')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                Contact
+              </a>
+              <a
+                href="/resume.pdf"
+                download
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-semibold uppercase tracking-widest transition-all duration-300 hover:bg-[#D7E2EA]/10 active:scale-95 px-8 py-3.5 text-sm mt-4"
+              >
+                <span>Resume</span>
+                <Download className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Footer in menu */}
+            <div className="text-center text-xs text-[#D7E2EA]/40 uppercase tracking-widest pb-4">
+              &copy; 2026 Rajiv N Thakker
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* 3. Hero Heading */}
       <div className="w-full overflow-hidden relative z-10 flex flex-col justify-center flex-grow py-12 md:py-16">

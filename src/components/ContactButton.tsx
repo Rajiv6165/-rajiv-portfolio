@@ -7,13 +7,22 @@ interface ContactButtonProps {
 }
 
 export const ContactButton: React.FC<ContactButtonProps> = ({
-  email = 'rajivnthakker@gmail.com',
+  email = 'Rajivthakkar6165@gmail.com',
   className = '',
   label = 'Contact Me',
 }) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      e.preventDefault();
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <a
       href={`mailto:${email}`}
+      onClick={handleClick}
       className={`inline-block rounded-full text-white font-medium uppercase tracking-widest text-center transition-all duration-300 hover:scale-105 active:scale-95 ${className}`}
       style={{
         background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',

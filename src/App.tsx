@@ -2,8 +2,11 @@ import React from 'react';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { ContactSection } from './components/ContactSection';
+import { FooterSection } from './components/FooterSection';
 
 const App: React.FC = () => {
   return (
@@ -17,11 +20,20 @@ const App: React.FC = () => {
       {/* 3. About Section */}
       <AboutSection />
 
-      {/* 4. Skills (Services) Section */}
+      {/* 4. Experience Section */}
+      <ExperienceSection />
+
+      {/* 5. Skills (Services) Section */}
       <ServicesSection />
 
-      {/* 5. Projects Section */}
+      {/* 6. Projects Section */}
       <ProjectsSection />
+
+      {/* 7. Contact Section */}
+      <ContactSection />
+
+      {/* 8. Footer Section */}
+      <FooterSection />
     </main>
   );
 };
