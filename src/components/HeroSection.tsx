@@ -61,6 +61,9 @@ export const HeroSection: React.FC = () => {
             <a href="#experience" onClick={(e) => scrollToSection(e, 'experience')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               Experience
             </a>
+            <a href="#education" onClick={(e) => scrollToSection(e, 'education')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
+              Education
+            </a>
             <a href="#skills" onClick={(e) => scrollToSection(e, 'skills')} className="transition-opacity duration-200 hover:opacity-70 mr-4 md:mr-8">
               Skills
             </a>
@@ -135,6 +138,13 @@ export const HeroSection: React.FC = () => {
                 className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
               >
                 Experience
+              </a>
+              <a
+                href="#education"
+                onClick={(e) => handleMobileLinkClick(e, 'education')}
+                className="text-2xl font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70"
+              >
+                Education
               </a>
               <a
                 href="#skills"

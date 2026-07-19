@@ -124,46 +124,48 @@ export const MarqueeSection: React.FC = () => {
     };
   }, []);
 
-  // Row 1: 11 images
+  // Row 1: 11 images with descriptive alt text
   const row1Items = [
-    neurosketchCanvas,
-    pythonLogo,
-    coldchainGlobe,
-    reactLogo,
-    ghostgridDiagram,
-    dockerLogo,
-    cloudstoreDashboard,
-    postgresLogo,
-    neurosketchPrediction,
-    redisLogo,
-    coldchainVoice,
+    { src: neurosketchCanvas, alt: 'NeuroSketch drawing canvas interface' },
+    { src: pythonLogo, alt: 'Python programming language logo' },
+    { src: coldchainGlobe, alt: 'Cold Chain AI 3D globe tracking shipments' },
+    { src: reactLogo, alt: 'React.js framework logo' },
+    { src: ghostgridDiagram, alt: 'GhostGrid AI architecture diagram' },
+    { src: dockerLogo, alt: 'Docker containerisation logo' },
+    { src: cloudstoreDashboard, alt: 'CloudStore file management dashboard' },
+    { src: postgresLogo, alt: 'PostgreSQL database logo' },
+    { src: neurosketchPrediction, alt: 'NeuroSketch AI prediction results panel' },
+    { src: redisLogo, alt: 'Redis in-memory data store logo' },
+    { src: coldchainVoice, alt: 'Cold Chain AI bilingual voice assistant UI' },
   ];
 
-  // Row 2: 10 images
+  // Row 2: 10 images with descriptive alt text
   const row2Items = [
-    djangoLogo,
-    ghostgridCollab,
-    awsLogo,
-    cloudstoreEncryption,
-    tsLogo,
-    neurosketch3d,
-    fastapiLogo,
-    coldchainDashboard,
-    websocketLogo,
-    cloudstoreStorage,
+    { src: djangoLogo, alt: 'Django web framework logo' },
+    { src: ghostgridCollab, alt: 'GhostGrid multi-user collaboration view' },
+    { src: awsLogo, alt: 'Amazon Web Services cloud platform logo' },
+    { src: cloudstoreEncryption, alt: 'CloudStore AES encryption feature view' },
+    { src: tsLogo, alt: 'TypeScript language logo' },
+    { src: neurosketch3d, alt: 'NeuroSketch 3D mesh rendered from sketch' },
+    { src: fastapiLogo, alt: 'FastAPI Python web framework logo' },
+    { src: coldchainDashboard, alt: 'Cold Chain AI analytics dashboard' },
+    { src: websocketLogo, alt: 'WebSockets real-time communication icon' },
+    { src: cloudstoreStorage, alt: 'CloudStore storage management view' },
   ];
 
   // Tripled lists for seamless scrolling illusion
   const row1Tripled = [...row1Items, ...row1Items, ...row1Items];
   const row2Tripled = [...row2Items, ...row2Items, ...row2Items];
 
+
   return (
     <section
       ref={containerRef}
       className="bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden flex flex-col gap-6"
+      aria-label="Scrolling showcase of projects and technologies"
     >
       {/* Row 1: Scrolls RIGHT (translates positive offset) */}
-      <div className="w-full flex">
+      <div className="w-full flex" aria-hidden="true">
         <div
           className="flex gap-3 whitespace-nowrap"
           style={{
@@ -172,11 +174,11 @@ export const MarqueeSection: React.FC = () => {
             transition: 'transform 0.1s linear',
           }}
         >
-          {row1Tripled.map((src, i) => (
+          {row1Tripled.map((item, i) => (
             <img
               key={`r1-${i}`}
-              src={src}
-              alt="Project screen or Tech logo"
+              src={item.src}
+              alt={item.alt}
               className="w-[420px] h-[270px] rounded-2xl object-cover flex-shrink-0 select-none border border-[#1a1a1a]"
               loading="lazy"
             />
@@ -185,7 +187,7 @@ export const MarqueeSection: React.FC = () => {
       </div>
 
       {/* Row 2: Scrolls LEFT (translates negative offset) */}
-      <div className="w-full flex">
+      <div className="w-full flex" aria-hidden="true">
         <div
           className="flex gap-3 whitespace-nowrap"
           style={{
@@ -194,11 +196,11 @@ export const MarqueeSection: React.FC = () => {
             transition: 'transform 0.1s linear',
           }}
         >
-          {row2Tripled.map((src, i) => (
+          {row2Tripled.map((item, i) => (
             <img
               key={`r2-${i}`}
-              src={src}
-              alt="Project screen or Tech logo"
+              src={item.src}
+              alt={item.alt}
               className="w-[420px] h-[270px] rounded-2xl object-cover flex-shrink-0 select-none border border-[#1a1a1a]"
               loading="lazy"
             />

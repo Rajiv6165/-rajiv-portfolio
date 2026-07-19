@@ -46,3 +46,24 @@ body,
 ::-webkit-scrollbar-thumb:hover {
   background: #353535;
 }
+
+/* ─── Accessibility: keyboard focus rings ─── */
+/* Only show focus ring for keyboard nav (not mouse clicks) */
+:focus-visible {
+  outline: 2px solid #D7E2EA;
+  outline-offset: 3px;
+  border-radius: 4px;
+  transition: outline-offset 0.1s ease;
+}
+
+/* Suppress default outline — we handle it via :focus-visible */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Slightly larger radius on rounded elements */
+button:focus-visible,
+a:focus-visible {
+  border-radius: 6px;
+}
+
