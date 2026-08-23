@@ -44,7 +44,7 @@ export const PublicationsSection: React.FC = () => {
 
             {/* Read Button */}
             <a
-              href="https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&contentType=conferences&queryText=iccpct%202026"
+              href="https://ieeexplore.ieee.org/document/11654793"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest text-center transition-all duration-300 hover:bg-[#D7E2EA]/10 active:scale-95 px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base"

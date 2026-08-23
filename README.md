@@ -21,7 +21,7 @@ Full-stack developer with 1.5+ years of experience across full-stack development
 
 **Machine Learning Model for Shipment Delay Prediction**  
 Presented at ICCPCT 2026 (IEEE) · Co-authors: Pranjul Vishwari, Sumit Verma · Guide: Dr. Alok Singh Chauhan  
-[Read on IEEE Xplore](https://ieeexplore.ieee.org/search/searchresult.jsp?newsearch=true&contentType=conferences&queryText=iccpct%202026)
+[Read on IEEE Xplore](https://ieeexplore.ieee.org/document/11654793)
 
 ---
 
