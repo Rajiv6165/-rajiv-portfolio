@@ -2,6 +2,7 @@ import React from 'react';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
+import { PublicationsSection } from './components/PublicationsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { EducationSection } from './components/EducationSection';
 import { CertificationsSection } from './components/CertificationsSection';
@@ -31,6 +32,9 @@ const App: React.FC = () => {
 
         {/* 3. About Section */}
         <AboutSection />
+
+        {/* 3.5 Publications Section */}
+        <PublicationsSection />
 
         {/* 4. Experience Section */}
         <ExperienceSection />

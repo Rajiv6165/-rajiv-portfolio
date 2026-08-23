@@ -6,7 +6,7 @@ import { Code2, Terminal, Cloud, Cpu } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   const paragraphText =
-    "With 1.5+ years of experience across full-stack development and software testing, i build production-grade systems spanning cloud infrastructure, real-time applications, DevOps automation, and AI integration. I enjoy taking projects from architecture to deployment, and i'm always shipping something new.";
+    "With 1.5+ years of experience across full-stack development and software testing, i build production-grade systems spanning cloud infrastructure, real-time applications, DevOps automation, and AI integration. I enjoy taking projects from architecture to deployment, and i'm always shipping something new — and I'm the co-author of a published IEEE research paper on ML-based logistics prediction.";
 
   return (
     <section
