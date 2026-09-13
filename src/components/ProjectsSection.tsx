@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { CheckCircle, Clock } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 import { LiveProjectButton } from './LiveProjectButton';
 
@@ -43,6 +44,15 @@ interface MinorProjectData {
   description: string;
   techTags: string[];
   liveUrl: string;
+  gitUrl: string;
+}
+
+interface CurrentlyBuildingProjectData {
+  name: string;
+  description: string;
+  whatsWorking: string[];
+  whatsNext: string[];
+  techTags: string[];
   gitUrl: string;
 }
 
@@ -171,6 +181,39 @@ const minorProjects: MinorProjectData[] = [
   },
 ];
 
+const currentlyBuildingProjects: CurrentlyBuildingProjectData[] = [
+  {
+    name: "Vector Search Engine",
+    description: "A from-scratch HNSW-based approximate-nearest-neighbor vector database, benchmarked head-to-head against FAISS.",
+    whatsWorking: [
+      "Hand-built HNSW graph achieving 96.2% recall@10 vs. brute-force baseline",
+      "Disk persistence with write-ahead log and crash recovery",
+      "REST API (FastAPI) with insert/search/delete/stats endpoints"
+    ],
+    whatsNext: [
+      "Deploy a live instance (currently local-only)",
+      "Add CI pipeline and pin dependency versions"
+    ],
+    techTags: ["Python", "NumPy", "FastAPI", "Docker"],
+    gitUrl: "https://github.com/Rajiv6165/vector-search-engine"
+  },
+  {
+    name: "Havoc",
+    description: "A chaos engineering CLI for Kubernetes that intentionally breaks services, measures real recovery time, and generates AI-written incident postmortems.",
+    whatsWorking: [
+      "Real pod-kill, latency-injection, and CPU-spike experiments via the Kubernetes API",
+      "Genuine recovery-time measurement using the Kubernetes Watch API",
+      "AI-generated postmortems via the Anthropic API with graceful failure handling"
+    ],
+    whatsNext: [
+      "Replace simulated error-rate metrics with real Prometheus queries",
+      "Wire the dashboard UI to the live engine (currently a disconnected mockup)"
+    ],
+    techTags: ["Go", "Kubernetes", "PostgreSQL", "Prometheus", "Next.js"],
+    gitUrl: "https://github.com/Rajiv6165/havoc-engine"
+  }
+];
+
 export const ProjectsSection: React.FC = () => {
   return (
     <section
@@ -214,6 +257,27 @@ export const ProjectsSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
             {minorProjects.map((project, idx) => (
               <MinorProjectCard key={project.name} project={project} index={idx} />
+            ))}
+          </div>
+        </div>
+
+        {/* PART 3: Currently Building Section (2 Cards) */}
+        <div className="mt-28 sm:mt-36 md:mt-44 pt-12 border-t border-[#D7E2EA]/10 flex flex-col items-center">
+          <FadeIn delay={0} y={30} className="mb-6 text-center w-full flex flex-col items-center">
+            <h3
+              className="hero-heading font-black uppercase leading-none tracking-tight text-center mb-4"
+              style={{ fontSize: 'clamp(2.5rem, 8vw, 120px)' }}
+            >
+              Currently Building
+            </h3>
+            <p className="font-light text-[#D7E2EA]/60 max-w-2xl text-center text-sm md:text-base">
+              Ambitious projects I'm actively building — shown honestly, including what's done and what's still in progress.
+            </p>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full mt-10">
+            {currentlyBuildingProjects.map((project, idx) => (
+              <CurrentlyBuildingCard key={project.name} project={project} index={idx} />
             ))}
           </div>
         </div>
@@ -385,6 +449,86 @@ const MinorProjectCard: React.FC<MinorProjectCardProps> = ({ project, index }) =
           >
             GitHub
           </a>
+        </div>
+      </div>
+    </FadeIn>
+  );
+};
+
+interface CurrentlyBuildingCardProps {
+  project: CurrentlyBuildingProjectData;
+  index: number;
+}
+
+const CurrentlyBuildingCard: React.FC<CurrentlyBuildingCardProps> = ({ project, index }) => {
+  return (
+    <FadeIn delay={index * 0.15} y={30}>
+      <div className="h-full rounded-3xl border-2 border-dashed border-[#D7E2EA]/40 bg-[#0C0C0C] p-6 md:p-8 flex flex-col justify-between group hover:border-[#D7E2EA]/60 transition-colors duration-300">
+        <div>
+          {/* Badge & Title */}
+          <div className="flex flex-col items-start gap-4 mb-4">
+            <span className="rounded-full bg-[#D7E2EA]/10 border border-[#D7E2EA]/30 px-3 py-1 text-xs uppercase tracking-wide text-[#D7E2EA]">
+              In Progress
+            </span>
+            <h4 className="font-bold uppercase text-xl md:text-2xl text-[#D7E2EA] tracking-tight group-hover:text-indigo-400 transition-colors">
+              {project.name}
+            </h4>
+          </div>
+
+          <p className="font-light text-[#D7E2EA]/70 text-sm md:text-base leading-relaxed mb-6">
+            {project.description}
+          </p>
+
+          {/* What's working */}
+          <div className="mb-5">
+            <h5 className="text-xs uppercase tracking-widest text-[#D7E2EA]/80 mb-3 font-semibold">What's working</h5>
+            <ul className="space-y-2">
+              {project.whatsWorking.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-sm text-[#D7E2EA]/80 font-light leading-snug">
+                  <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#D7E2EA] opacity-80" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* What's next */}
+          <div className="mb-8">
+            <h5 className="text-xs uppercase tracking-widest text-[#D7E2EA]/50 mb-3 font-semibold">What's next</h5>
+            <ul className="space-y-2">
+              {project.whatsNext.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2 text-sm text-[#D7E2EA]/50 font-light leading-snug">
+                  <Clock className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Section: Tech Tags & Links */}
+        <div className="pt-6 border-t border-[#D7E2EA]/10">
+          <div className="flex flex-wrap gap-2 mb-6">
+            {project.techTags.map((tag) => (
+              <span
+                key={tag}
+                className="border border-[#D7E2EA]/30 rounded-full px-3 py-1 text-xs text-[#D7E2EA]/80 font-mono"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          
+          <div className="flex items-center gap-2 text-sm text-[#D7E2EA] font-medium">
+            <a
+              href={project.gitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-white transition-colors"
+            >
+              View Code
+            </a>
+          </div>
         </div>
       </div>
     </FadeIn>
