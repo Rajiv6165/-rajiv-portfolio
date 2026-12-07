@@ -54,11 +54,11 @@ Presented at ICCPCT 2026 (IEEE) · Co-authors: Pranjul Vishwari, Sumit Verma · 
 
 | Project | Description | Links |
 |---|---|---|
-| **NeuroSketch** | AI sketch-to-3D model generator using Vision Transformer + Shap-E + Three.js | [Live](https://neuro-sketch-chi.vercel.app) · [Code](https://github.com/Rajiv6165/NeuroSketch) |
-| **Cold Chain AI v2.0** | Real-time logistics platform with 3D globe, AI voice assistant, ML models, blockchain verification | [Code](https://github.com/Rajiv6165/Cold-Chain-AI) |
+| **vsearch** | From-scratch HNSW vector search engine (Python + C++), metadata-filtered search, WAL crash recovery, FastAPI REST API, live demo & AI assistant | [Live](https://vector-search-five.vercel.app) · [API Docs](https://vsearch-demo.onrender.com/docs) · [Code](https://github.com/Rajiv6165/vector-search-engine) |
+| **DevPulse** | AI-powered DevOps observability dashboard with ensemble ML anomaly detection, predictive alerting, and plain-English explanations | [Live](https://dev-pulse-kappa-mauve.vercel.app) · [Code](https://github.com/Rajiv6165/DevPulse) |
+| **FraudNet** | SQL-native real-time fraud detection engine running velocity scoring & fraud-ring graph discovery inside PostgreSQL | [Code](https://github.com/Rajiv6165/FraudNet) |
 | **GhostGrid** | AI-powered real-time system design whiteboard with live multi-user collaboration | [Live](https://ghostgrid-delta.vercel.app) · [Code](https://github.com/Rajiv6165/GHOSTGRID) |
-| **CloudStore** | Encrypted personal cloud storage (AES-128-CBC) with AWS S3 and Google OAuth | [Live](https://cloudstore-d5tg.onrender.com) · [Code](https://github.com/Rajiv6165/Cloudstore) |
-| **SAPFlow** | Enterprise SAP DevOps automation pipeline with Terraform, ECS Fargate, SAP BTP integration | [Code](https://github.com/Rajiv6165/SAPFLOW) |
+| **NeuroSketch** | AI sketch-to-3D model generator using Vision Transformer, Shap-E, and Three.js | [Live](https://neuro-sketch-chi.vercel.app) · [Code](https://github.com/Rajiv6165/NeuroSketch) |
 
 ---
 

@@ -5,33 +5,37 @@ import { FadeIn } from './FadeIn';
 import { LiveProjectButton } from './LiveProjectButton';
 
 // Import major project screenshots
-import sapflowPipeline from '../assets/sapflow_pipeline.png';
-import sapflowPromotion from '../assets/sapflow_promotion.png';
-import sapflowMonitoring from '../assets/sapflow_monitoring.png';
+import vsearchQuery from '../assets/vsearch_query.svg';
+import vsearchFilter from '../assets/vsearch_filter.svg';
+import vsearchAssistant from '../assets/vsearch_assistant.svg';
 
 import devpulseKpi from '../assets/devpulse_kpi.png';
 import devpulseIncident from '../assets/devpulse_incident.png';
 import devpulseHealth from '../assets/devpulse_health.png';
 
-import invoiceflowPos from '../assets/invoiceflow_pos.png';
-import invoiceflowScanner from '../assets/invoiceflow_scanner.png';
-import invoiceflowAnalytics from '../assets/invoiceflow_analytics.png';
+import fraudnetFeed from '../assets/fraudnet_feed.png';
+import fraudnetHeatmap from '../assets/fraudnet_heatmap.png';
+import fraudnetGraph from '../assets/fraudnet_graph.png';
 
 import ghostgridDiagram from '../assets/ghostgrid_diagram.png';
 import ghostgridCollab from '../assets/ghostgrid_collab.png';
 
-import fraudnetFeed from '../assets/fraudnet_feed.png';
-import fraudnetHeatmap from '../assets/fraudnet_heatmap.png';
-import fraudnetGraph from '../assets/fraudnet_graph.png';
+import neurosketchCanvas from '../assets/neurosketch_canvas.png';
+import neurosketchPrediction from '../assets/neurosketch_prediction.png';
+import neurosketch3d from '../assets/neurosketch_3d.png';
 
 interface MajorProjectData {
   number: string;
   name: string;
   category: string;
+  oneLiner?: string;
   description: string;
+  highlights?: string[];
   tech: string;
   liveUrl: string;
+  apiDocsUrl?: string;
   gitUrl: string;
+  liveNote?: string;
   images: {
     leftTop: string;
     leftBottom: string;
@@ -59,16 +63,24 @@ interface CurrentlyBuildingProjectData {
 const majorProjects: MajorProjectData[] = [
   {
     number: '01',
-    name: 'SAPFlow',
+    name: 'vsearch',
     category: 'Personal Project',
-    description: 'Enterprise-grade CI/CD automation pipeline for SAP S/4HANA transport management with real-time WebSocket monitoring dashboard and one-click DEV→QA→PROD promotion.',
-    tech: 'Python, FastAPI, React, Next.js, TypeScript, PostgreSQL, Redis, Docker, AWS ECS, Terraform, GitHub Actions, SAP BTP',
-    liveUrl: '',
-    gitUrl: 'https://github.com/Rajiv6165/SAPFLOW',
+    oneLiner: 'A vector search engine built from scratch: an HNSW graph index in Python with a C++ speedup, metadata-filtered search, a REST API, a live demo and an AI assistant.',
+    description: 'vsearch finds similar items by meaning, not keywords. It stores items as vectors and finds the closest ones with a layered HNSW graph instead of checking everything. Filtered search uses a hybrid approach with an exact fallback for narrow filters, the index recovers safely from crashes via a write-ahead log, and the whole thing runs live on the web.',
+    highlights: [
+      '96.1% to 100% recall@10 across 8 filtered-search conditions (100K SIFT vectors, local benchmark)',
+      '35 automated tests, CI on Python 3.10 and 3.14',
+      'Dockerized API on Render + static frontend on Vercel, with scoped API keys and rate limiting',
+    ],
+    tech: 'Python, C++, NumPy, FastAPI, Docker, GitHub Actions, Render, Vercel, Groq API',
+    liveUrl: 'https://vector-search-five.vercel.app',
+    apiDocsUrl: 'https://vsearch-demo.onrender.com/docs',
+    gitUrl: 'https://github.com/Rajiv6165/vector-search-engine',
+    liveNote: 'Free server: first load can take up to a minute.',
     images: {
-      leftTop: sapflowPipeline,
-      leftBottom: sapflowPromotion,
-      rightTall: sapflowMonitoring,
+      leftTop: vsearchQuery,
+      leftBottom: vsearchFilter,
+      rightTall: vsearchAssistant,
     },
   },
   {
@@ -87,16 +99,16 @@ const majorProjects: MajorProjectData[] = [
   },
   {
     number: '03',
-    name: 'InvoiceFlow',
+    name: 'FraudNet',
     category: 'Personal Project',
-    description: 'Cloud-native multi-tenant Point of Sale and Billing SaaS platform for Indian retail businesses, built natively for Android with offline-first architecture and on-device ML barcode scanning.',
-    tech: 'Kotlin, Jetpack Compose, Firebase (Auth, Firestore, Storage), Dagger Hilt, CameraX, Google ML Kit, MVVM Clean Architecture',
+    description: 'SQL-native real-time fraud detection engine running velocity scoring & fraud-ring graph discovery inside PostgreSQL (triggers, window functions, recursive CTEs). Diagnosed & fixed exponential path-search CTE explosion and device/IP false-positive linking.',
+    tech: 'PostgreSQL (PL/pgSQL), FastAPI, WebSockets, React, Docker',
     liveUrl: '',
-    gitUrl: 'https://github.com/Rajiv6165/InvoiceFlow',
+    gitUrl: 'https://github.com/Rajiv6165/FraudNet',
     images: {
-      leftTop: invoiceflowPos,
-      leftBottom: invoiceflowScanner,
-      rightTall: invoiceflowAnalytics,
+      leftTop: fraudnetFeed,
+      leftBottom: fraudnetHeatmap,
+      rightTall: fraudnetGraph,
     },
   },
   {
@@ -115,28 +127,21 @@ const majorProjects: MajorProjectData[] = [
   },
   {
     number: '05',
-    name: 'FraudNet',
+    name: 'NeuroSketch',
     category: 'Personal Project',
-    description: 'SQL-native real-time fraud detection engine running velocity scoring & fraud-ring graph discovery inside PostgreSQL (triggers, window functions, recursive CTEs). Diagnosed & fixed exponential path-search CTE explosion and device/IP false-positive linking.',
-    tech: 'PostgreSQL (PL/pgSQL), FastAPI, WebSockets, React, Docker',
-    liveUrl: '',
-    gitUrl: 'https://github.com/Rajiv6165/FraudNet',
+    description: 'Draw any object and AI turns it into a real interactive 3D model in under 15 seconds.',
+    tech: 'Next.js 14, FastAPI, PyTorch (ViT), Shap-E, Three.js, Celery, Redis, PostgreSQL, AWS S3, Docker',
+    liveUrl: 'https://neuro-sketch-chi.vercel.app',
+    gitUrl: 'https://github.com/Rajiv6165/NeuroSketch',
     images: {
-      leftTop: fraudnetFeed,
-      leftBottom: fraudnetHeatmap,
-      rightTall: fraudnetGraph,
+      leftTop: neurosketchCanvas,
+      leftBottom: neurosketchPrediction,
+      rightTall: neurosketch3d,
     },
   },
 ];
 
 const minorProjects: MinorProjectData[] = [
-  {
-    name: 'NeuroSketch',
-    description: 'Draw any object and watch AI transform it into a real interactive 3D model in under 15 seconds, using Vision Transformer classification and Shap-E generation.',
-    techTags: ['Next.js', 'FastAPI', 'PyTorch', 'Three.js', 'Celery'],
-    liveUrl: 'https://neuro-sketch-chi.vercel.app',
-    gitUrl: 'https://github.com/Rajiv6165/NeuroSketch',
-  },
   {
     name: 'Cold Chain AI v2.0',
     description: 'Real-time cold chain logistics monitoring platform with a 3D globe, bilingual AI voice assistant, 5 ML prediction models, and blockchain delivery verification.',
@@ -179,24 +184,23 @@ const minorProjects: MinorProjectData[] = [
     liveUrl: 'https://resume-analyzer-gamma-ten.vercel.app',
     gitUrl: 'https://github.com/Rajiv6165/resume-analyzer',
   },
+  {
+    name: 'SAPFlow',
+    description: 'CI/CD automation pipeline for SAP S/4HANA transport management with a real-time WebSocket dashboard, one-click DEV to QA to PROD promotion with rollback, and AWS infrastructure provisioned with Terraform.',
+    techTags: ['FastAPI', 'Next.js', 'Terraform', 'AWS ECS', 'GitHub Actions'],
+    liveUrl: '',
+    gitUrl: 'https://github.com/Rajiv6165/SAPFLOW',
+  },
+  {
+    name: 'InvoiceFlow',
+    description: 'Offline-first, multi-tenant Android POS and billing app with on-device ML barcode scanning, GST invoices and a subscription system.',
+    techTags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'ML Kit'],
+    liveUrl: '',
+    gitUrl: 'https://github.com/Rajiv6165/InvoiceFlow',
+  },
 ];
 
 const currentlyBuildingProjects: CurrentlyBuildingProjectData[] = [
-  {
-    name: "Vector Search Engine",
-    description: "A from-scratch HNSW-based approximate-nearest-neighbor vector database, benchmarked head-to-head against FAISS.",
-    whatsWorking: [
-      "Hand-built HNSW graph achieving 96.2% recall@10 vs. brute-force baseline",
-      "Disk persistence with write-ahead log and crash recovery",
-      "REST API (FastAPI) with insert/search/delete/stats endpoints"
-    ],
-    whatsNext: [
-      "Deploy a live instance (currently local-only)",
-      "Add CI pipeline and pin dependency versions"
-    ],
-    techTags: ["Python", "NumPy", "FastAPI", "Docker"],
-    gitUrl: "https://github.com/Rajiv6165/vector-search-engine"
-  },
   {
     name: "Havoc",
     description: "A chaos engineering CLI for Kubernetes that intentionally breaks services, measures real recovery time, and generates AI-written incident postmortems.",
@@ -243,7 +247,7 @@ export const ProjectsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* PART 2: Minor Projects Secondary Grid Section (7 Cards) */}
+        {/* PART 2: Minor Projects Secondary Grid Section (8 Cards) */}
         <div className="mt-28 sm:mt-36 md:mt-44 pt-12 border-t border-[#D7E2EA]/10">
           <FadeIn delay={0} y={30} className="mb-12 sm:mb-16 text-center">
             <h3
@@ -261,7 +265,7 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* PART 3: Currently Building Section (2 Cards) */}
+        {/* PART 3: Currently Building Section */}
         <div className="mt-28 sm:mt-36 md:mt-44 pt-12 border-t border-[#D7E2EA]/10 flex flex-col items-center">
           <FadeIn delay={0} y={30} className="mb-6 text-center w-full flex flex-col items-center">
             <h3
@@ -275,7 +279,13 @@ export const ProjectsSection: React.FC = () => {
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full mt-10">
+          <div
+            className={
+              currentlyBuildingProjects.length === 1
+                ? 'max-w-2xl mx-auto w-full mt-10'
+                : 'grid grid-cols-1 md:grid-cols-2 gap-8 w-full mt-10'
+            }
+          >
             {currentlyBuildingProjects.map((project, idx) => (
               <CurrentlyBuildingCard key={project.name} project={project} index={idx} />
             ))}
@@ -342,26 +352,73 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ index, project, totalCards })
             </div>
           </div>
 
-          <div className="flex-shrink-0">
+          <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
             <LiveProjectButton
               href={isLive ? project.liveUrl : project.gitUrl}
               label={isLive ? 'Live Project' : 'View Code'}
             />
+            {project.liveNote && (
+              <p className="text-xs text-[#D7E2EA] opacity-50 text-right max-w-[240px]">
+                {project.liveNote}
+              </p>
+            )}
+            {(isLive || project.apiDocsUrl) && (
+              <div className="flex items-center gap-2 text-xs text-[#D7E2EA]/70 font-mono">
+                {project.apiDocsUrl && (
+                  <>
+                    <a
+                      href={project.apiDocsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#D7E2EA] hover:underline transition-colors"
+                    >
+                      API Docs
+                    </a>
+                    <span className="opacity-40">•</span>
+                  </>
+                )}
+                <a
+                  href={project.gitUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D7E2EA] hover:underline transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Middle Row: Tech details */}
-        <div className="text-left py-3 px-1 flex-shrink-0">
-          <p className="text-[#D7E2EA]/85 text-xs sm:text-sm md:text-base leading-relaxed mb-1.5 font-light">
+        <div className="text-left py-2.5 px-1 flex-shrink-0">
+          {project.oneLiner && (
+            <p className="text-[#D7E2EA] text-xs sm:text-sm md:text-[15px] leading-snug mb-1 font-normal">
+              {project.oneLiner}
+            </p>
+          )}
+          <p className="text-[#D7E2EA]/85 text-xs sm:text-sm leading-relaxed mb-1.5 font-light">
             {project.description}
           </p>
-          <p className="text-xs sm:text-xs md:text-xs text-indigo-400 font-mono tracking-wider font-semibold">
+          {project.highlights && project.highlights.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-2">
+              {project.highlights.map((highlight) => (
+                <span
+                  key={highlight}
+                  className="border border-[#D7E2EA]/20 bg-[#D7E2EA]/5 rounded-full px-2.5 py-0.5 text-[11px] text-[#D7E2EA]/80"
+                >
+                  {highlight}
+                </span>
+              ))}
+            </div>
+          )}
+          <p className="text-xs text-indigo-400 font-mono tracking-wider font-semibold">
             TECH: {project.tech}
           </p>
         </div>
 
         {/* Bottom Row: Two-Column Image Grid */}
-        <div className="flex gap-4 md:gap-6 flex-grow h-0 min-h-0 w-full overflow-hidden">
+        <div className="flex gap-4 md:gap-6 flex-grow h-0 min-h-[160px] w-full overflow-hidden">
           {/* Left Column (40% width): 2 stacked images */}
           <div className="w-[40%] flex flex-col gap-4 md:gap-6 h-full justify-between">
             <div className="w-full flex-grow h-0 min-h-0 overflow-hidden rounded-[25px] sm:rounded-[35px] md:rounded-[45px] border border-[#D7E2EA]/10">

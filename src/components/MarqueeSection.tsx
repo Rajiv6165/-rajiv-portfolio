@@ -1,17 +1,17 @@
 import React, { useRef, useState, useEffect } from 'react';
 
 // Import project screenshots
-import neurosketchCanvas from '../assets/neurosketch_canvas.png';
-import neurosketchPrediction from '../assets/neurosketch_prediction.png';
-import neurosketch3d from '../assets/neurosketch_3d.png';
-import coldchainGlobe from '../assets/coldchain_globe.png';
-import coldchainVoice from '../assets/coldchain_voice.png';
-import coldchainDashboard from '../assets/coldchain_dashboard.png';
+import vsearchQuery from '../assets/vsearch_query.svg';
+import vsearchFilter from '../assets/vsearch_filter.svg';
+import vsearchAssistant from '../assets/vsearch_assistant.svg';
+import devpulseKpi from '../assets/devpulse_kpi.png';
+import devpulseIncident from '../assets/devpulse_incident.png';
+import fraudnetFeed from '../assets/fraudnet_feed.png';
+import fraudnetGraph from '../assets/fraudnet_graph.png';
 import ghostgridDiagram from '../assets/ghostgrid_diagram.png';
 import ghostgridCollab from '../assets/ghostgrid_collab.png';
-import cloudstoreDashboard from '../assets/cloudstore_dashboard.png';
-import cloudstoreEncryption from '../assets/cloudstore_encryption.png';
-import cloudstoreStorage from '../assets/cloudstore_storage.png';
+import neurosketchCanvas from '../assets/neurosketch_canvas.png';
+import neurosketch3d from '../assets/neurosketch_3d.png';
 
 // Helper to create beautiful, dark-themed glowing SVG badges for technologies
 const makeLogoSvg = (name: string, color: string, svgContent: string) => {
@@ -126,31 +126,31 @@ export const MarqueeSection: React.FC = () => {
 
   // Row 1: 11 images with descriptive alt text
   const row1Items = [
-    { src: neurosketchCanvas, alt: 'NeuroSketch drawing canvas interface' },
+    { src: vsearchQuery, alt: 'vsearch HNSW nearest neighbour query preview' },
     { src: pythonLogo, alt: 'Python programming language logo' },
-    { src: coldchainGlobe, alt: 'Cold Chain AI 3D globe tracking shipments' },
+    { src: devpulseKpi, alt: 'DevPulse AI DevOps observability KPI dashboard' },
     { src: reactLogo, alt: 'React.js framework logo' },
-    { src: ghostgridDiagram, alt: 'GhostGrid AI architecture diagram' },
+    { src: fraudnetFeed, alt: 'FraudNet real-time SQL fraud detection feed' },
     { src: dockerLogo, alt: 'Docker containerisation logo' },
-    { src: cloudstoreDashboard, alt: 'CloudStore file management dashboard' },
+    { src: ghostgridDiagram, alt: 'GhostGrid AI architecture diagram' },
     { src: postgresLogo, alt: 'PostgreSQL database logo' },
-    { src: neurosketchPrediction, alt: 'NeuroSketch AI prediction results panel' },
+    { src: neurosketchCanvas, alt: 'NeuroSketch drawing canvas interface' },
     { src: redisLogo, alt: 'Redis in-memory data store logo' },
-    { src: coldchainVoice, alt: 'Cold Chain AI bilingual voice assistant UI' },
+    { src: vsearchFilter, alt: 'vsearch metadata-filtered hybrid search preview' },
   ];
 
   // Row 2: 10 images with descriptive alt text
   const row2Items = [
+    { src: fastapiLogo, alt: 'FastAPI Python web framework logo' },
+    { src: vsearchAssistant, alt: 'Ask vsearch AI assistant interface preview' },
+    { src: tsLogo, alt: 'TypeScript language logo' },
+    { src: devpulseIncident, alt: 'DevPulse ML anomaly incident alert view' },
+    { src: awsLogo, alt: 'Amazon Web Services cloud platform logo' },
+    { src: fraudnetGraph, alt: 'FraudNet fraud-ring graph discovery view' },
     { src: djangoLogo, alt: 'Django web framework logo' },
     { src: ghostgridCollab, alt: 'GhostGrid multi-user collaboration view' },
-    { src: awsLogo, alt: 'Amazon Web Services cloud platform logo' },
-    { src: cloudstoreEncryption, alt: 'CloudStore AES encryption feature view' },
-    { src: tsLogo, alt: 'TypeScript language logo' },
-    { src: neurosketch3d, alt: 'NeuroSketch 3D mesh rendered from sketch' },
-    { src: fastapiLogo, alt: 'FastAPI Python web framework logo' },
-    { src: coldchainDashboard, alt: 'Cold Chain AI analytics dashboard' },
     { src: websocketLogo, alt: 'WebSockets real-time communication icon' },
-    { src: cloudstoreStorage, alt: 'CloudStore storage management view' },
+    { src: neurosketch3d, alt: 'NeuroSketch 3D mesh rendered from sketch' },
   ];
 
   // Tripled lists for seamless scrolling illusion
